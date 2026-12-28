@@ -38,7 +38,7 @@
 <style>
 :root{--ink:#1f2a44;--ink2:#46506a;--bg:#fbfaf5;--band:#eef4d8;--accent:#2f6b4f;--accent2:#24553f;--gold:#c99a2e;--line:#dfe3d2;--r:14px}
 *{box-sizing:border-box}[hidden]{display:none!important}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:28px}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.6}
 a{color:var(--accent)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
@@ -88,8 +88,30 @@ details{background:#fff;border:1px solid var(--line);border-radius:var(--r);padd
 summary{font-weight:700;cursor:pointer}
 details p{margin:10px 0 0;color:var(--ink2)}
 form{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:grid;gap:16px;grid-template-columns:1fr 1fr}
-form .full{grid-column:1/-1}
-@media(max-width:640px){form{grid-template-columns:1fr}}
+form .full,form .q,fieldset{grid-column:1/-1}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:22px 0 0;min-width:0;display:grid;gap:18px 16px;grid-template-columns:1fr 1fr}
+fieldset:first-of-type{border-top:0;padding-top:0}
+legend{float:left;width:100%;grid-column:1/-1;padding:0;font-weight:800;font-size:1.2rem;display:flex;align-items:center;gap:10px}
+legend span{display:inline-flex;flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-size:1rem;align-items:center;justify-content:center}
+.ql{font-weight:700;margin:0 0 8px}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pills label{position:relative;margin:0;font-size:1rem}
+.pills input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pills span{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:76px;padding:10px 20px;border:2px solid #8f9a80;border-radius:999px;background:#fff}
+.pills input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
+.pills input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.help{margin:8px 0 0;font-size:.95rem;color:var(--ink2)}
+label i{font-weight:400}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:1rem;margin:0}
+.check input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--accent)}
+.err{grid-column:1/-1;margin:0;color:#a3261b;font-weight:700}
+.choose{display:grid;gap:18px;grid-template-columns:1fr 1fr;margin:0 0 32px}
+.choose .card{display:flex;flex-direction:column;align-items:flex-start}
+.choose .btn{margin-top:auto}
+#request{scroll-margin-top:84px}
+@media(max-width:760px){.choose{grid-template-columns:1fr}}
+.deposit{background:#fff;border:2px solid var(--gold);border-radius:var(--r);padding:16px 20px;margin:0 0 24px;max-width:760px}
+@media(max-width:640px){form,fieldset{grid-template-columns:1fr}form{padding:20px 16px}}
 label{font-weight:700;font-size:.95rem;display:block;margin:0 0 6px}
 input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #c9cfbd;border-radius:10px;background:#fff;color:var(--ink)}
 input:focus,select:focus,textarea:focus,.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -122,20 +144,22 @@ footer a{color:#fff}
     <h1>Mobile Notaries &amp; Witnesses: Booked Online, We Come to You</h1>
     <p>Book a commissioned Florida notary, plus one or two witnesses when your document needs them, at your home, office, hospital room or care home in Sarasota and Manatee. Request a time, and we'll confirm your appointment and total price before anything is final.</p>
     <div class="cta">
-      <a class="btn gold" href="#book" data-service="Mobile Notary Visit">Book a Notary</a>
-      <a class="btn" href="#book" data-service="Witness Service">Book a Witness</a>
+      <a class="btn gold" href="#book" data-need="notary">Book a Notary</a>
+      <a class="btn" href="#book" data-need="witness">Book a Witness</a>
       <a class="btn ghost" href="tel:+19413018073">Call (941) 301-8073</a>
     </div>
-    <div class="badges"><span><b>Notaries &amp; witnesses</b> available</span><span><b>Requests answered</b> 24/7</span><span><b>Same-day</b> when available</span><span><b>Prices</b> confirmed up front</span></div>
+    <div class="badges"><span><b>Notaries &amp; witnesses</b> available</span><span><b>Requests answered</b> 24/7</span><span><b>Same-day</b> when available</span><span><b>Prices</b> confirmed up front</span><span><b>Book it yourself</b> or have us schedule it</span></div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <h2>How it works</h2>
+    <h2>How it works when we schedule for you</h2>
+    <p class="lead">Business, office or notary? You can also <a href="#book">book it yourself on ActaVia</a> with no scheduling fee from us.</p>
     <div class="steps">
       <div><h3>Request a time</h3><p>Tell us the service, the time, where you are and what you're signing. Add witnesses if your document needs them.</p></div>
-      <div><h3>We confirm</h3><p>We match you with an independent, commissioned Florida notary, and witnesses if needed, then confirm the appointment and the full price with you.</p></div>
+      <div><h3>We send your price</h3><p>We match you with an independent, commissioned Florida notary, and witnesses if needed, then send you the full price, including our scheduling fee, and your deposit amount.</p></div>
+      <div><h3>You pay a deposit</h3><p>A deposit is required when we book your notary and witnesses. Pay it by secure link, and it goes toward your total.</p></div>
       <div><h3>We come to you</h3><p>Have your unsigned document and a valid photo ID ready. The notary checks ID, watches you sign and completes the notarization.</p></div>
     </div>
   </div>
@@ -144,7 +168,7 @@ footer a{color:#fff}
 <section class="band" id="services">
   <div class="wrap">
     <h2>Notaries and witnesses, where you need them</h2>
-    <p class="lead">Mobile notary visits for individuals, families and businesses, plus witnesses when your document needs them. The notary fee and the travel fee are listed separately, and you see the total before you confirm.</p>
+    <p class="lead">Mobile notary visits for individuals, families and businesses, plus witnesses when your document needs them. The notary fee, the travel fee and our scheduling fee are listed separately, and you see the total before you confirm.</p>
     <div class="grid">
       <div class="card"><h3>Mobile Notary Visit</h3><p class="tag">We come to your home, office or a place you choose</p><p>Tell us what you're signing and how many people are signing, and we'll confirm the visit and the full price.</p><span class="price">Notary fee up to $10 each + travel fee, quoted by location</span></div>
       <div class="card feature"><h3>Witness Service</h3><p class="tag">One or two witnesses for wills, deeds and powers of attorney</p><p>We bring adult witnesses with your notary. Witnesses watch the signing and sign as witnesses; they can't advise on your document.</p><span class="price">Fee per witness, quoted with your notary visit</span></div>
@@ -189,24 +213,91 @@ footer a{color:#fff}
 <section class="band" id="book">
   <div class="wrap">
     <h2>Book a notary or witness</h2>
-    <p class="lead">Send a request and we'll reply to confirm the time, the notary, any witnesses and your total price. Nothing is booked until you agree. Prefer to talk? Call <a href="tel:+19413018073">(941) 301-8073</a>.</p>
-    <form action="https://formsubmit.co/ParrisWebServices@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="New notary/witness request from rnbparrisservices.com">
+    <p class="lead">Choose how you want to book. Prefer to talk? Call <a href="tel:+19413018073">(941) 301-8073</a>.</p>
+    <div class="choose">
+      <div class="card feature"><h3>Book it yourself on ActaVia</h3><p class="tag">For businesses, offices and notaries</p><p>Post the date, place and pay you're offering. Then choose from the notaries and witnesses who respond. You need a business or notary account, and you verify your ID before your first post.</p><p><b>No scheduling fee from us.</b> ActaVia shows any fees of its own before you pay.</p><a class="btn gold" href="https://getactavia.com/for-businesses?utm_source=rnbparrisservices&amp;utm_medium=website&amp;utm_campaign=book" target="_blank" rel="noopener">Book on ActaVia</a></div>
+      <div class="card"><h3>Have us schedule it</h3><p class="tag">For individuals and families, or anyone who wants it handled</p><p>Send the form below. We find your notary and witnesses, arrange the time and send you one price.</p><p><b>A scheduling fee is added</b>, and a deposit is required to book. You see both before you pay.</p><a class="btn ghost" href="#request">Fill out the form</a></div>
+    </div>
+    <p class="note" style="margin:0 0 32px">ActaVia is an online marketplace run by our company, R&amp;B Parris Services LLC. Notaries and witnesses on it are independent professionals.</p>
+    <h2 id="request">Have us schedule it</h2>
+    <p class="lead">Tell us what you need and we'll reply with who's available and your total price.</p>
+    <p class="deposit"><b>A scheduling fee and a deposit apply when we book for you.</b> We tell you both amounts with your price and send a secure payment link. Your deposit goes toward your total, and you get it all back if we can't confirm your booking.</p>
+    <form id="bookform" action="https://formsubmit.co/ParrisWebServices@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New booking request from rnbparrisservices.com">
       <input type="hidden" name="_template" value="table">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-      <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
-      <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
-      <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"></div>
-      <div><label for="service">Service</label>
-        <select id="service" name="service" required>
-          <option>Mobile Notary Visit</option><option>Witness Service</option><option>Notary + Witnesses</option><option>Hospital, Senior Living &amp; Care Visit</option><option>Business &amp; Office Notary</option><option>Same-Day &amp; After-Hours</option>
-        </select></div>
-      <div><label for="when">Preferred date and time</label><input id="when" name="preferred_time" placeholder="e.g. Friday after 5 pm"></div>
-      <div><label for="witnesses">Witnesses needed</label>
-        <select id="witnesses" name="witnesses"><option>None</option><option>1</option><option>2</option><option>Not sure</option></select></div>
-      <div class="full"><label for="address">Where should we meet? (address or facility and room)</label><input id="address" name="address" autocomplete="street-address" required></div>
-      <div class="full"><label for="details">What are you signing, and how many signers?</label><textarea id="details" name="details" rows="4"></textarea></div>
-      <div class="full"><button class="btn gold" type="submit">Send my request</button></div>
+      <input type="hidden" name="_next" value="https://rnbparrisservices.com/thanks.html">
+      <input type="hidden" name="_autoresponse" value="Thank you for your request to R&amp;B Notary Services. We'll reply with who's available, your total price (including our scheduling fee) and your deposit amount. Your appointment isn't booked until we confirm it and your deposit is paid. Please don't sign your document before the notary arrives. Questions? Call (941) 301-8073.">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <fieldset>
+        <legend><span>1</span> Who do you need?</legend>
+        <div class="q" role="radiogroup" aria-labelledby="q-notary"><p class="ql" id="q-notary">Do you need a notary?</p>
+          <div class="pills"><label><input type="radio" name="Notary needed" value="Yes" required><span>Yes</span></label><label><input type="radio" name="Notary needed" value="No"><span>No</span></label></div></div>
+        <div class="q" role="radiogroup" aria-labelledby="q-witness"><p class="ql" id="q-witness">Do you need witnesses?</p>
+          <div class="pills"><label><input type="radio" name="Witnesses needed" value="No" required><span>No</span></label><label><input type="radio" name="Witnesses needed" value="Yes, 1"><span>Yes, 1</span></label><label><input type="radio" name="Witnesses needed" value="Yes, 2"><span>Yes, 2</span></label><label><input type="radio" name="Witnesses needed" value="Not sure"><span>Not sure</span></label></div>
+          <p class="help">Wills, deeds and powers of attorney often need two. Whoever prepared your document can tell you.</p></div>
+        <div class="q" data-show="both" role="radiogroup" aria-labelledby="q-dual"><p class="ql" id="q-dual">Can the notary also be one of your witnesses?</p>
+          <div class="pills"><label><input type="radio" name="Notary can also be a witness" value="Yes" required><span>Yes</span></label><label><input type="radio" name="Notary can also be a witness" value="No"><span>No</span></label><label><input type="radio" name="Notary can also be a witness" value="Not sure"><span>Not sure</span></label></div>
+          <p class="help">It depends on the document. For example, a will with a notarized witness statement needs witnesses other than the notary. Ask whoever prepared yours.</p></div>
+        <div class="q" data-show="notary" role="radiogroup" aria-labelledby="q-bn"><p class="ql" id="q-bn">Add a backup notary?</p>
+          <div class="pills"><label><input type="radio" name="Backup notary" value="Yes" required><span>Yes</span></label><label><input type="radio" name="Backup notary" value="No"><span>No</span></label></div>
+          <p class="help">A second notary on standby in case the first can't make it. There's an extra fee, shown in your price.</p></div>
+        <div class="q" data-show="witness" role="radiogroup" aria-labelledby="q-bw"><p class="ql" id="q-bw">Add a backup witness?</p>
+          <div class="pills"><label><input type="radio" name="Backup witness" value="Yes" required><span>Yes</span></label><label><input type="radio" name="Backup witness" value="No"><span>No</span></label></div>
+          <p class="help">An extra witness on standby. There's an extra fee, shown in your price.</p></div>
+        <p class="err" id="need-err" role="alert" hidden>Please choose a notary, witnesses or both.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>2</span> When is the signing?</legend>
+        <div><label for="date">Date</label><input id="date" name="Signing date" type="date" required></div>
+        <div><label for="time">Start time</label><input id="time" name="Start time" type="time" required></div>
+        <div class="q" role="radiogroup" aria-labelledby="q-flex"><p class="ql" id="q-flex">Can the time move if needed?</p>
+          <div class="pills"><label><input type="radio" name="Time is flexible" value="Yes" required><span>Yes</span></label><label><input type="radio" name="Time is flexible" value="No"><span>No, it's fixed</span></label></div></div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>3</span> Where is the signing?</legend>
+        <div class="full"><label for="place">Type of place</label>
+          <select id="place" name="Type of place" required><option value="">Choose one</option><option>Home</option><option>Office or business</option><option>Hospital</option><option>Hospice</option><option>Assisted living, nursing home or care facility</option><option>Law office</option><option>Public place (library, cafe)</option><option>Other</option></select></div>
+        <div class="full"><label for="address">Street address</label><input id="address" name="Street address" autocomplete="street-address" required></div>
+        <div><label for="city">City</label><input id="city" name="City" autocomplete="address-level2" required></div>
+        <div><label for="zip">ZIP code</label><input id="zip" name="ZIP code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" title="5-digit ZIP code" autocomplete="postal-code" required></div>
+        <div class="full"><label for="where">Location details <i>(optional)</i></label><textarea id="where" name="Location details" rows="2" placeholder="Facility name, building, floor, room, parking"></textarea>
+          <p class="help">Leave out gate and door codes. We'll ask for those once you're booked.</p></div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>4</span> What are you signing?</legend>
+        <div class="full"><label for="doc">Type of document</label>
+          <select id="doc" name="Type of document" required><option value="">Choose one</option><option>Power of attorney</option><option>Will or estate paperwork</option><option>Deed or property document (not a loan closing)</option><option>Affidavit or sworn statement</option><option>Health-care document</option><option>Vehicle or boat title</option><option>Travel consent for a minor</option><option>Business document or contract</option><option>Other or not sure</option></select></div>
+        <div><label for="signers">How many people are signing?</label><input id="signers" name="Number of signers" type="number" min="1" max="50" inputmode="numeric" required></div>
+        <div data-show="notary"><label for="stamps">Signatures to notarize <i>(your best guess)</i></label><input id="stamps" name="Signatures to notarize" type="number" min="1" max="200" inputmode="numeric"></div>
+        <div class="q" role="radiogroup" aria-labelledby="q-print"><p class="ql" id="q-print">Will the document be printed and ready?</p>
+          <div class="pills"><label><input type="radio" name="Document printed" value="Yes" required><span>Yes</span></label><label><input type="radio" name="Document printed" value="No, please print it"><span>No, please print it</span></label></div></div>
+        <div class="q" data-show="notary" role="radiogroup" aria-labelledby="q-id"><p class="ql" id="q-id">Does every signer have a valid photo ID?</p>
+          <div class="pills"><label><input type="radio" name="Every signer has photo ID" value="Yes" required><span>Yes</span></label><label><input type="radio" name="Every signer has photo ID" value="No"><span>No</span></label><label><input type="radio" name="Every signer has photo ID" value="Not sure"><span>Not sure</span></label></div></div>
+        <div class="q" role="radiogroup" aria-labelledby="q-scan"><p class="ql" id="q-scan">Do you need the signed document scanned back to you?</p>
+          <div class="pills"><label><input type="radio" name="Document scan-back" value="Yes" required><span>Yes</span></label><label><input type="radio" name="Document scan-back" value="No"><span>No</span></label></div>
+          <p class="help">We scan the signed pages and send you a copy after the signing. Any extra cost is shown in your price.</p></div>
+        <div class="q" role="radiogroup" aria-labelledby="q-ids"><p class="ql" id="q-ids">Do you need copies of anyone's ID scanned back?</p>
+          <div class="pills"><label><input type="radio" name="ID scan-back" value="No" required><span>No</span></label><label><input type="radio" name="ID scan-back" value="Yes, signers"><span>Yes, signers</span></label><label data-show="witness"><input type="radio" name="ID scan-back" value="Yes, witnesses"><span>Yes, witnesses</span></label><label data-show="witness"><input type="radio" name="ID scan-back" value="Yes, signers and witnesses"><span>Yes, both</span></label></div>
+          <p class="help">Choose yes only if whoever is receiving your document asks for them. Each person has to agree to have their ID copied. Please don't send ID photos through this form.</p></div>
+        <div class="full"><label for="notes">Anything else we should know? <i>(optional)</i></label><textarea id="notes" name="Notes" rows="3"></textarea>
+          <p class="help">Please don't include ID numbers, account numbers or medical details.</p></div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>5</span> How do we reach you?</legend>
+        <div><label for="name">Your name</label><input id="name" name="Name" autocomplete="name" required></div>
+        <div><label for="phone">Phone</label><input id="phone" name="Phone" type="tel" autocomplete="tel" required></div>
+        <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><p class="help">We send your price and deposit link here.</p></div>
+        <div><label for="heard">How did you hear about us? <i>(optional)</i></label>
+          <select id="heard" name="Heard about us"><option value="">Choose one</option><option>Google</option><option>Friend or family</option><option>Hospital or care facility</option><option>Attorney</option><option>Social media</option><option>Other</option></select></div>
+        <div class="full"><label class="check"><input type="checkbox" name="Agreed to booking terms" value="Yes" required><span>I understand a scheduling fee is added and a deposit is required to book. If I cancel after my booking is confirmed, everything I paid is refunded except the scheduling fee. Every signer will be there in person, and no one will sign before we start. The notary and witnesses can't give legal advice.</span></label></div>
+      </fieldset>
+
+      <div class="full"><button class="btn gold" type="submit">Send my request</button><p class="help">You won't be charged for sending this.</p></div>
     </form>
   </div>
 </section>
@@ -214,7 +305,13 @@ footer a{color:#fff}
 <section id="faq">
   <div class="wrap">
     <h2>Questions</h2>
-    <details><summary>How much does it cost?</summary><p>Florida law limits the notary fee to $10 per notarization. The travel fee depends on where you are, and witnesses are priced per witness. We confirm the full price, itemized, before your appointment.</p></details>
+    <details><summary>Can I book a notary or witness myself?</summary><p>Yes, if you have a business or notary account on <a href="https://getactavia.com/for-businesses?utm_source=rnbparrisservices&amp;utm_medium=website&amp;utm_campaign=book" target="_blank" rel="noopener">ActaVia</a>. You post the signing, set the pay and choose who you want, with no scheduling fee from us. If you're booking for yourself or your family, send us the form and we'll schedule it for you.</p></details>
+    <details><summary>What is the scheduling fee?</summary><p>It's our fee for finding your notary and witnesses, arranging the time and handling the booking for you. It's listed separately from the notary fee and the travel fee, and you see it before you pay.</p></details>
+    <details><summary>How much does it cost?</summary><p>Florida law limits the notary fee to $10 per notarization. The travel fee depends on where you are, witnesses are priced per witness, and a scheduling fee is added when we book for you. We confirm the full price, itemized, before your appointment.</p></details>
+    <details><summary>Do I need to pay a deposit?</summary><p>Yes, when we schedule for you. A deposit is required to book your notary and witnesses. We tell you the amount with your price and send a secure payment link. It goes toward your total, and the rest is due before the visit.</p></details>
+    <details><summary>What if I need to cancel?</summary><p>If you cancel before we confirm your booking, you get your whole deposit back. If you cancel after we confirm, we refund everything you've paid except the scheduling fee. If we can't make it, you get a full refund or a new time, whichever you choose.</p></details>
+    <details><summary>What are a backup notary and a backup witness?</summary><p>Someone on standby in case the first person can't make it. It helps when your signing can't be moved. There's an extra fee, shown in your price.</p></details>
+    <details><summary>Can you scan the signed document and send it back?</summary><p>Yes. Choose it on the form. If whoever is receiving your document needs copies of IDs, tell us that too. Each person has to agree to have their ID copied.</p></details>
     <details><summary>Do you provide witnesses?</summary><p>Yes. We can bring one or two adult witnesses with your notary for wills, deeds and powers of attorney. Choose it when you book.</p></details>
     <details><summary>How fast can you come?</summary><p>We answer requests 24/7, and same-day and after-hours visits are available when a notary is free.</p></details>
     <details><summary>Do you do online or remote notarization?</summary><p>No. Every notarization is in person.</p></details>
@@ -225,7 +322,7 @@ footer a{color:#fff}
 <section class="closing">
   <div class="wrap">
     <h2>Need a notary or witness?</h2>
-    <p>Request a time online or call (941) 301-8073. We answer booking requests 24/7.</p>
+    <p>Request a time online or call (941) 301-8073. We answer booking requests 24/7. Businesses and notaries can also book on ActaVia.</p>
     <div class="cta"><a class="btn gold" href="#book">Book a Notary or Witness</a><a class="btn ghost" href="tel:+19413018073">Call (941) 301-8073</a></div>
   </div>
 </section>
@@ -239,7 +336,24 @@ footer a{color:#fff}
   </div>
 </footer>
 <script>
-document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{const s=document.getElementById('service');s.value=a.dataset.service;document.getElementById('witnesses').value=a.dataset.service==='Witness Service'?'1':'None';}));
+(function(){
+  const form=document.getElementById('bookform'),err=document.getElementById('need-err');
+  const val=n=>{const r=form.querySelector('input[name="'+n+'"]:checked');return r?r.value:'';};
+  function refresh(){
+    const n=val('Notary needed')==='Yes',wv=val('Witnesses needed'),w=wv!==''&&wv!=='No';
+    const on={notary:n,witness:w,both:n&&w};
+    form.querySelectorAll('[data-show]').forEach(b=>{const s=on[b.dataset.show];b.hidden=!s;b.querySelectorAll('input').forEach(i=>{i.disabled=!s;if(!s&&b.tagName==='LABEL')i.checked=false;});});
+    const none=val('Notary needed')==='No'&&wv==='No';
+    err.hidden=!none;return !none;
+  }
+  form.addEventListener('change',refresh);
+  form.addEventListener('submit',e=>{if(!refresh()){e.preventDefault();err.scrollIntoView({block:'center'});}});
+  document.querySelectorAll('[data-need]').forEach(a=>a.addEventListener('click',()=>{
+    const name=a.dataset.need==='notary'?'Notary needed':'Witnesses needed',v=a.dataset.need==='notary'?'Yes':'Yes, 1';
+    form.querySelector('input[name="'+name+'"][value="'+v+'"]').checked=true;refresh();}));
+  const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());document.getElementById('date').min=d.toISOString().slice(0,10);
+  window.addEventListener('pageshow',refresh);refresh();
+})();
 </script>
 </body>
 </html>
